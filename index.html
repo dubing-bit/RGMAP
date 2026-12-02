@@ -247,13 +247,10 @@
       <div class="section-header">
         <span class="section-tag" data-i18n="sec_method_tag">Methodology</span>
         <h2 class="section-title" data-i18n="sec_method_title">Four-Stage GNSS-Coupled Online SfM Pipeline</h2>
-        <p class="section-desc" data-i18n="sec_method_desc">
-          Rather than applying GNSS only as a post-hoc similarity transform, RGMAP coordinates visual observations and geographic priors across initialization, pose refinement, recovery, and two-tier optimization.
-        </p>
       </div>
 
       <!-- Framework Overview Figure -->
-      <div class="figure-card">
+      <div class="figure-card" style="margin-bottom:0;">
         <div class="figure-img-wrap">
           <img src="assets/images/framework.png" alt="RGMAP Framework Architecture" loading="lazy" />
           <span class="zoom-hint" data-i18n="zoom_hint">Click to enlarge</span>
@@ -261,121 +258,6 @@
         <p class="figure-caption" data-i18n="fig_framework_cap">
           Overview of the RGMAP framework. Incoming UAV images and asynchronous GNSS measurements flow through spatially guided matching, baseline-constrained seed initialization (M1), hybrid epipolar pose refinement (M2), single-map geographic relocalization (M3), and two-tier GNSS-constrained bundle adjustment (M4), while read-only map snapshots drive asynchronous planar orthorectification and multiband mosaicking.
         </p>
-      </div>
-
-      <!-- Interactive Module Explorer -->
-      <div data-tab-group="method">
-        <div class="tabs-bar" role="tablist">
-          <button type="button" class="tab-btn active" data-tab="m1" data-i18n="tab_m1">M1 · Seed Init</button>
-          <button type="button" class="tab-btn" data-tab="m2" data-i18n="tab_m2">M2 · Epipolar Refinement</button>
-          <button type="button" class="tab-btn" data-tab="m3" data-i18n="tab_m3">M3 · Geo Recovery</button>
-          <button type="button" class="tab-btn" data-tab="m4" data-i18n="tab_m4">M4 · GNSS-Constrained BA</button>
-          <button type="button" class="tab-btn" data-tab="ortho" data-i18n="tab_ortho">Async Orthomosaic</button>
-        </div>
-
-        <!-- M1 -->
-        <div class="tab-panel active" data-panel="m1">
-          <div class="method-detail-grid single-col">
-            <div class="method-detail-text">
-              <h3 data-i18n="m1_title">M1: Spatially Guided Matching &amp; GNSS Metric Seed Initialization</h3>
-              <p data-i18n="m1_p">Incoming images are downscaled to working resolution L_max = 1920 with 3,000 grid-balanced ORB features. Candidate matching is restricted to the K_m spatially nearest predecessors in local ENU coordinates, eliminating O(N²) retrieval overhead. For initialization, RGMAP selects the candidate pair whose 3D GNSS antenna baseline B_pq is closest to an ideal target baseline B★ (above degeneracy bound B_min), verifies two-view parallax, and scales the essential-matrix translation directly by B_ab.</p>
-              <div class="formula-box">
-                (a, b) = argmin_{B_pq ≥ B_min} | ‖g_q − g_p‖₂ − B★ | &nbsp;&nbsp;⇒&nbsp;&nbsp; t_b = (B_ab / ‖t̃_ba‖₂) · t̃_ba
-              </div>
-              <ul class="bullet-list">
-                <li data-i18n="m1_li1">Eliminates short-baseline degeneracy common in correspondence-count ranking.</li>
-                <li data-i18n="m1_li2">Falls back gracefully to temporal neighbors and visual-only initialization during GNSS dropouts.</li>
-                <li data-i18n="m1_li3">Establishes a well-conditioned metric initial landmark structure prior to incremental growth.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- M2 -->
-        <div class="tab-panel" data-panel="m2">
-          <div class="method-detail-grid">
-            <div class="method-detail-text">
-              <h3 data-i18n="m2_title">M2: Hybrid Pose Refinement with Untriangulated Epipolar Constraints</h3>
-              <p data-i18n="m2_p">In low-overlap aerial strips, the advancing frontier of a new frame shares verified 2D–2D matches with registered neighbors that lack 3D landmarks prior to triangulation. Starting from an accepted P3P/EPnP pose, RGMAP jointly minimizes Cauchy-robustified 2D–3D landmark reprojection residuals and focal-scaled signed Sampson epipolar residuals from untriangulated 2D–2D correspondences.</p>
-              <div class="formula-box">
-                min_{R_i, t_i} ½ Σ ρ_C(‖r^p_{ij}‖₂², a_p) + ½ Σ Σ ρ_C((r^e_{ikm})², a_e)
-              </div>
-              <ul class="bullet-list">
-                <li data-i18n="m2_li1">2D–3D landmark residuals anchor metric translation magnitude to the existing map.</li>
-                <li data-i18n="m2_li2">Scale-invariant Sampson epipolar residuals constrain rotation and translation direction across the newly overlapping frontier.</li>
-                <li data-i18n="m2_li3">Improves ATE on 4/6 ablation sequences (average -4.5% error) and reduces runtime by 7.9% across scenes.</li>
-              </ul>
-            </div>
-            <div class="figure-card" style="margin-bottom:0;">
-              <div class="figure-img-wrap">
-                <img src="assets/images/fig_m2_epipolar.png" alt="M2 Epipolar Pose Refinement" loading="lazy" />
-                <span class="zoom-hint" data-i18n="zoom_hint">Click to enlarge</span>
-              </div>
-              <p class="figure-caption" data-i18n="fig_m2_cap">Epipolar pose refinement with untriangulated observations (M2). Pair-only 2D–2D matches with unknown depth contribute signed Sampson distance residuals alongside mapped 2D–3D reprojection residuals.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- M3 -->
-        <div class="tab-panel" data-panel="m3">
-          <div class="method-detail-grid single-col">
-            <div class="method-detail-text">
-              <h3 data-i18n="m3_title">M3: Geographically Constrained Pose Recovery in a Single-Map Architecture</h3>
-              <p data-i18n="m3_p">When standard PnP fails due to repetitive agricultural textures, abrupt 180° strip turns, or multi-sortie jumps, conventional incremental SfM discards frames or spawns disconnected sub-maps. RGMAP queries up to K_r registered cameras within a GNSS search radius d_max, extracts a filtered and landmark-deduplicated 2D–3D correspondence set, and re-runs LO-RANSAC P3P/EPnP directly within the unified single map.</p>
-              <div class="formula-box">
-                T_i^r = Unique_{id(X_j)} { (u_{iℓ}, X_j) | (i,ℓ) ↔ (k,m) ∈ E_m, k ∈ N_i^r, ‖g_k − g_i‖₂ ≤ d_max }
-              </div>
-              <ul class="bullet-list">
-                <li data-i18n="m3_li1">Prunes perceptual-aliasing outliers from distant flight strips without re-matching features.</li>
-                <li data-i18n="m3_li2">Enforces a single-map invariant (0/6 split sequences in ablation vs. 3/6 without M3).</li>
-                <li data-i18n="m3_li3">Avoids costly sub-map creation and merging (e.g., 477 s vs. 750 s on MSRS/Factory; 340 s vs. 539 s on STSS).</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- M4 -->
-        <div class="tab-panel" data-panel="m4">
-          <div class="method-detail-grid">
-            <div class="method-detail-text">
-              <h3 data-i18n="m4_title">M4: Two-Tier GNSS-Constrained Bundle Adjustment</h3>
-              <p data-i18n="m4_p">Prior to each BA solve, RGMAP robustly re-estimates the visual-to-ENU Sim(3) alignment via weighted Umeyama SVD with scale-consistency consensus and collinearity-aware gimbal attitude regularization. Lever-arm compensated GNSS position factors are then jointly optimized with visual reprojection residuals in both a frame-rate sliding-window local BA and an event-triggered periodic whole-map BA.</p>
-              <div class="formula-box">
-                r_i^g = Σ_i^{-1/2} [ Q(s·C_i + R_iᵀ·ℓ_c) + b − g_i ]
-              </div>
-              <ul class="bullet-list">
-                <li data-i18n="m4_li1">Preserves Schur-complement sparsity with only a 6×6 block-diagonal addition per GNSS camera.</li>
-                <li data-i18n="m4_li2">Periodic whole-map BA uses adaptive Huber loss and monotonic RMSE rollback to eliminate long-strip doming drift.</li>
-                <li data-i18n="m4_li3">Removing M4 causes mean ATE to surge by +320.3% across multi-sortie and long-corridor flights.</li>
-              </ul>
-            </div>
-            <div class="figure-card" style="margin-bottom:0;">
-              <div class="figure-img-wrap">
-                <img src="assets/images/fig_m4_gnss_ba.png" alt="M4 Local and Periodic GNSS-Constrained BA" loading="lazy" />
-                <span class="zoom-hint" data-i18n="zoom_hint">Click to enlarge</span>
-              </div>
-              <p class="figure-caption" data-i18n="fig_m4_cap">Two-tier GNSS-constrained bundle adjustment (M4). (a) Local sliding window jointly optimizes variable poses and landmarks under visual reprojection and GNSS priors. (b) Per-frame execution sequence with conditional periodic whole-map BA.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Async Orthomosaic -->
-        <div class="tab-panel" data-panel="ortho">
-          <div class="method-detail-grid single-col">
-            <div class="method-detail-text">
-              <h3 data-i18n="ortho_title">Asynchronous Snapshot-Isolated Planar Orthomosaicking</h3>
-              <p data-i18n="ortho_p">To prevent rasterization from stalling camera tracking, orthorectification and multiband blending execute asynchronously on a background thread consuming immutable map snapshots. Camera poses are mapped into a persistent anchor frame and projected onto the median-elevation horizontal plane in local ENU coordinates.</p>
-              <div class="formula-box">
-                u_i^u = π_i^u( R_i Qᵀ (X_g^e − C_i^e) ), &nbsp;&nbsp; q_i(X_g^e) = α_i(u_i^u) · (Z_{c,i} − Z_g)² / ‖C_i^e − X_g^e‖₂²
-              </div>
-              <ul class="bullet-list">
-                <li data-i18n="ortho_li1">Viewing-elevation weights q_i = α_i · sin²(ϑ_i) automatically prioritize near-nadir observations to suppress building lean and ghosting.</li>
-                <li data-i18n="ortho_li2">Localized Laplacian pyramid multiband blending operates strictly inside a halo-padded overlap bounding box for seam-free compositing at native resolution.</li>
-                <li data-i18n="ortho_li3">Exports georeferenced WGS84/UTM GeoTIFF and PNG products with world files on the fly.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
