@@ -48,7 +48,7 @@
       sec_video_desc: "A 3-minute walkthrough of RGMAP's motivation, four-stage GNSS-coupled online SfM pipeline, live desktop demos, and benchmark results.",
       video_caption_title: "RGMAP Narrated Paper Overview",
       video_caption_text: "Covers M1–M4 architecture, live urban & agricultural orthomosaicking, and 28-sequence evaluation.",
-      video_badge_hd: "HD MP4 · 02:58",
+      video_badge_hd: "HD MP4 · 02:45",
 
       sec_abstract_tag: "Abstract & Contributions",
       sec_abstract_title: "Bridging Online Visual Tracking and Photogrammetric Reliability",
@@ -233,7 +233,7 @@
       sec_video_desc: "近 3 分钟完整介绍 RGMAP 的研究动机、四阶段 GNSS 耦合在线 SfM 架构、桌面端实时成图效果与 28 序列综合评测。",
       video_caption_title: "RGMAP 论文配音介绍视频",
       video_caption_text: "涵盖 M1–M4 核心算法模块、城区/农田在线正射拼接演示与多维度量化对比。",
-      video_badge_hd: "高清 MP4 · 02:58",
+      video_badge_hd: "高清 MP4 · 02:45",
 
       sec_abstract_tag: "摘要与主要贡献",
       sec_abstract_title: "弥合在线视觉追踪与摄影测量级可靠性之间的鸿沟",
