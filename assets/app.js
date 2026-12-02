@@ -184,7 +184,7 @@
       sw_card2_title: "Quick Build & Packaging (Windows)",
 
       sec_bib_tag: "Citation",
-      sec_bib_title: "BibTeX & Acknowledgements",
+      sec_bib_title: "BibTeX",
       copy_btn: "Copy BibTeX",
       copied_btn: "Copied!",
       funding_html:
@@ -369,7 +369,7 @@
       sw_card2_title: "源码编译与打包（Windows）",
 
       sec_bib_tag: "学术引用",
-      sec_bib_title: "BibTeX 与资助致谢",
+      sec_bib_title: "BibTeX 引用",
       copy_btn: "复制 BibTeX",
       copied_btn: "已复制！",
       funding_html:
