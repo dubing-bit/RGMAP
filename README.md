@@ -2,7 +2,7 @@
 
 **Project Homepage:** https://dubing-bit.github.io/RGMAP/
 
-**Authors:** Bing Du, Xiaohan Liao, Huping Ye, Huanyin Yue, Yansong Duan, Zhengqiang Li, Jianli Liu, Yuyu Zhang
+
 
 ---
 
