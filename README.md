@@ -21,7 +21,7 @@ The paper is currently under review, the complete code and software will be rele
 ```bibtex
 @article{du2026rgmap,
   title   = {RGMAP: GNSS-guided robust online structure from motion for UAV orthophoto mapping},
-  author  = {Du, Bing and Liao, Xiaohan and Ye, Huping and Yue, Huanyin and Duan, Yansong and Li, Zhengqiang and Liu, Jianli and Zhang, Yuyu},
+  author  = {},
   year    = {2026},
   url     = {https://github.com/dubing-bit/RGMAP}
 }
