@@ -189,7 +189,7 @@
       copied_btn: "Copied!",
       funding_html:
         "<strong>Funding Acknowledgements:</strong> This work was supported by the Strategic Priority Research Program of Chinese Academy of Sciences (No. XDB0740100), the Key Research and Development Program of Guangxi (GuikeAB25069501), and the National Key Research and Development Program of China (2023YFB3905700).",
-      footer_note: "RGMAP Project Page · Henan University · LREIS / IGSNRR, CAS · Key Lab of Low Altitude Geographic Information & Air Route, CAAC."
+      footer_note: "RGMAP Project Page"
     },
 
     zh: {
@@ -374,7 +374,7 @@
       copied_btn: "已复制！",
       funding_html:
         "<strong>基金资助：</strong>本研究得到中国科学院战略性先导科技专项（XDB0740100）、广西重点研发计划（桂科 AB25069501）及国家重点研发计划（2023YFB3905700）的资助。",
-      footer_note: "RGMAP 项目主页 · 河南大学 · 中国科学院地理科学与资源研究所（LREIS） · 中国民航局低空地理信息与航路重点实验室。"
+      footer_note: "RGMAP 项目主页"
     }
   };
 
