@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RGMAP: GNSS-Guided Robust Online Structure from Motion for UAV Orthophoto Mapping</title>
+  <meta name="description" content="RGMAP is a GNSS-guided robust online Structure from Motion (SfM) and real-time UAV orthophoto mapping framework released as a lightweight CPU-only Windows application." />
+  <meta property="og:title" content="RGMAP: GNSS-Guided Robust Online SfM for UAV Orthophoto Mapping" />
+  <meta property="og:description" content="99.88% mean completeness across 28 UAV sequences, 1.294 s/image mean runtime, 3.056 m mean ATE, open-source CPU-only Windows app." />
+  <meta property="og:image" content="assets/images/framework.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="nav-brand" href="#top">
+        <span class="nav-brand-badge">RG</span>
+        <span>RGMAP</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#video" data-i18n="nav_video">Video</a></li>
+          <li><a href="#demos" data-i18n="nav_demos">Demos</a></li>
+          <li><a href="#method" data-i18n="nav_method">Method</a></li>
+          <li><a href="#results" data-i18n="nav_results">Results</a></li>
+          <li><a href="#gallery" data-i18n="nav_gallery">Gallery</a></li>
+          <li><a href="#software" data-i18n="nav_software">Software</a></li>
+          <li><a href="#bibtex" data-i18n="nav_bibtex">BibTeX</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-toggle" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="zh">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow" data-i18n="hero_eyebrow">
+          Online UAV Photogrammetry · Open-Source CPU-Only Windows Application
+        </div>
+
+        <h1 class="hero-title">
+          <span class="accent" data-i18n="hero_title_main">RGMAP:</span>
+          <span data-i18n="hero_title_sub">GNSS-Guided Robust Online Structure from Motion for UAV Orthophoto Mapping</span>
+        </h1>
+
+        <div class="authors">
+          <span class="author-item">Bing Du<sup>1,3</sup></span>
+          <span class="author-item">Xiaohan Liao<sup>2,3,4</sup></span>
+          <span class="author-item">Huping Ye<sup>2,3,4</sup></span>
+          <span class="author-item">Huanyin Yue<sup>2,3,4</sup></span>
+          <span class="author-item">Yansong Duan<sup>6</sup></span>
+          <span class="author-item">Zhengqiang Li<sup>1</sup></span>
+          <span class="author-item">Jianli Liu<sup>3,5</sup></span>
+          <span class="author-item">Yuyu Zhang<sup>2,3,4</sup></span>
+        </div>
+
+        <div class="affiliations">
+          <span><sup>1</sup><span data-i18n="aff1">Henan University, College of Low-Altitude Technology and Aerospace Information, Henan 450046, China</span></span>
+          <span><sup>2</sup><span data-i18n="aff2">State Key Laboratory of Resources and Environmental Information System, Institute of Geographic Sciences and Natural Resources Research, Chinese Academy of Sciences, Beijing 100101, China</span></span>
+          <span><sup>3</sup><span data-i18n="aff3">Key Laboratory of Low Altitude Geographic Information and Air Route, Civil Aviation Administration of China, Beijing 100101, China</span></span>
+          <span><sup>4</sup><span data-i18n="aff4">University of Chinese Academy of Sciences, Beijing 100049, China</span></span>
+          <span><sup>5</sup><span data-i18n="aff5">Xuchang University, Henan 461000, China</span></span>
+          <span><sup>6</sup><span data-i18n="aff6">School of Remote Sensing and Information Engineering, Wuhan University, Wuhan 430079, China</span></span>
+        </div>
+
+        <div class="correspondence-note" data-i18n="correspondence">
+          Contact: Bing Du (dubing23@mails.ucas.ac.cn) · Code &amp; Releases: github.com/dubing-bit/RGMAP
+        </div>
+
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="https://github.com/dubing-bit/RGMAP" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+            <span data-i18n="btn_code">GitHub Repo</span>
+          </a>
+          <a class="btn btn-accent" href="#video">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <span data-i18n="btn_video">Paper Video</span>
+          </a>
+          <a class="btn" href="#demos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            <span data-i18n="btn_demos">Live Demos</span>
+          </a>
+          <a class="btn" href="https://github.com/dubing-bit/RGMAP/releases" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span data-i18n="btn_releases">Windows App</span>
+          </a>
+          <a class="btn" href="#bibtex">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            <span data-i18n="btn_bibtex">Cite / BibTeX</span>
+          </a>
+        </div>
+
+        <!-- Headline KPI Cards -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-value emerald">99.88%</div>
+            <div class="metric-label" data-i18n="kpi1_label">Mean Completeness</div>
+            <div class="metric-sub" data-i18n="kpi1_sub">100% registration on 27 / 28 UAV sequences (vs. 12 valid for ORB-SLAM3)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value brand">1.29 s</div>
+            <div class="metric-label" data-i18n="kpi2_label">Mean Runtime / Image</div>
+            <div class="metric-sub" data-i18n="kpi2_sub">Real-time on 25 / 28 missions; 3.30× faster than Metashape (wall-clock)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value amber">3.06 m</div>
+            <div class="metric-label" data-i18n="kpi3_label">Mean ATE (RMSE)</div>
+            <div class="metric-sub" data-i18n="kpi3_sub">83.4% lower than SfM-on-the-fly; outperforms Metashape (3.91 m)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-value">193 km</div>
+            <div class="metric-label" data-i18n="kpi4_label">Benchmark Scale</div>
+            <div class="metric-sub" data-i18n="kpi4_sub">28 sequences · 7 datasets · 14,372 images · 193.0 km flight path</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAPER OVERVIEW VIDEO ==================== -->
+  <section id="video" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="sec_video_tag">Paper Presentation</span>
+        <h2 class="section-title" data-i18n="sec_video_title">Overview Video</h2>
+        <p class="section-desc" data-i18n="sec_video_desc">
+          A 3-minute walkthrough of RGMAP's motivation, four-stage GNSS-coupled online SfM pipeline, live desktop demos, and benchmark results.
+        </p>
+      </div>
+
+      <div class="video-stage">
+        <video controls preload="metadata" playsinline poster="assets/images/framework.png">
+          <source src="assets/videos/rgmap-paper-video.mp4" type="video/mp4" />
+          Your browser does not support HTML5 video playback.
+        </video>
+        <div class="video-caption-bar">
+          <div>
+            <strong data-i18n="video_caption_title">RGMAP Narrated Paper Overview</strong> —
+            <span data-i18n="video_caption_text">Covers M1–M4 architecture, live urban &amp; agricultural orthomosaicking, and 28-sequence evaluation.</span>
+          </div>
+          <span class="video-badge" data-i18n="video_badge_hd">HD MP4 · 02:58</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABSTRACT & CONTRIBUTIONS ==================== -->
+  <section id="abstract" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="sec_abstract_tag">Abstract &amp; Contributions</span>
+        <h2 class="section-title" data-i18n="sec_abstract_title">Bridging Online Visual Tracking and Photogrammetric Reliability</h2>
+      </div>
+
+      <div class="abstract-box">
+        <p data-i18n="abstract_text">
+          Real-time UAV orthophoto generation is vital for the low-altitude economy, industrial inspection, and emergency rescue, requiring camera poses at the rate images arrive. Existing online structure from motion (SfM) methods register images solely against previously triangulated landmarks, often suffering from tracking failures. Moreover, although GNSS data is inherently required for georeferenced orthophotos, prior works mostly limit it to a post-hoc similarity transformation rather than leveraging it across the pipeline to boost robustness. To address these limitations, we propose RGMAP, a robust GNSS-guided online SfM and orthophoto mosaicking framework that incorporates GNSS priors at four stages: selecting initial pairs by GNSS-measured camera separation, refining PnP poses with Sampson epipolar residuals from untriangulated matches, re-registering failed images using landmarks from GNSS-nearest registered cameras, and adding camera-position factors to bundle adjustment (BA) under a dynamically re-estimated visual-to-ENU similarity transformation. Registered images are concurrently rectified onto a georeferenced plane on the fly. Evaluated across 28 sequences from seven UAV datasets, RGMAP achieves 99.88% mean image registration completeness (100% on 27 sequences), 1.294 s mean processing time per image (3.30× and 2.71× wall-clock speedups over Metashape and OpenDroneMap), and 3.056 m mean ATE RMSE (83.4% lower than SfM on-the-fly). We release RGMAP as a lightweight, CPU-only Windows application to promote widespread adoption and rapid emergency deployment.
+        </p>
+      </div>
+
+      <div class="highlights-grid">
+        <div class="highlight-card">
+          <span class="highlight-num m1">M1 · Init</span>
+          <h3 data-i18n="hl1_title">GNSS-Guided Metric Seed Initialization</h3>
+          <p data-i18n="hl1_desc">Selects geometrically well-conditioned initial pairs by ENU antenna separation and scales the initial translation directly to physical meters before map growth.</p>
+        </div>
+        <div class="highlight-card">
+          <span class="highlight-num m2">M2 · Pose</span>
+          <h3 data-i18n="hl2_title">Hybrid PnP + Untriangulated Epipolar Refinement</h3>
+          <p data-i18n="hl2_desc">Couples 2D–3D landmark reprojection residuals with focal-scaled Sampson epipolar constraints from untriangulated 2D–2D frontier matches.</p>
+        </div>
+        <div class="highlight-card">
+          <span class="highlight-num m3">M3 · Recovery</span>
+          <h3 data-i18n="hl3_title">Single-Map GNSS-Neighborhood Recovery</h3>
+          <p data-i18n="hl3_desc">Recovers failed registrations using deduplicated landmarks from GNSS-nearest registered cameras, preventing multi-submap fragmentation across sorties.</p>
+        </div>
+        <div class="highlight-card">
+          <span class="highlight-num m4">M4 · GNSS-BA</span>
+          <h3 data-i18n="hl4_title">Two-Tier GNSS-Constrained Bundle Adjustment</h3>
+          <p data-i18n="hl4_desc">Embeds lever-arm compensated GNSS position factors into sliding-window local BA and periodic whole-map BA to suppress scale and doming drift.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LIVE SYSTEM DEMOS ==================== -->
+  <section id="demos" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="sec_demos_tag">Live Desktop System</span>
+        <h2 class="section-title" data-i18n="sec_demos_title">Real-Time Orthomosaicking Demonstrations</h2>
+        <p class="section-desc" data-i18n="sec_demos_desc">
+          Screen recordings of the standalone CPU-only RGMAP Windows application generating georeferenced orthomosaics incrementally as UAV images arrive.
+        </p>
+      </div>
+
+      <div class="demo-grid">
+        <article class="demo-card">
+          <video controls loop muted preload="metadata" playsinline>
+            <source src="assets/videos/demo-urban.mp4" type="video/mp4" />
+          </video>
+          <div class="demo-card-body">
+            <div class="demo-card-meta">
+              <span class="demo-pill" data-i18n="demo1_pill">Urban Scene</span>
+              <span class="demo-duration">00:10</span>
+            </div>
+            <h3 data-i18n="demo1_title">Online Urban Orthomosaic Generation</h3>
+            <p data-i18n="demo1_desc">Each refined map snapshot feeds an asynchronous worker that rectifies registered images onto a georeferenced plane and blends them seamlessly in the Windows UI.</p>
+          </div>
+        </article>
+
+        <article class="demo-card">
+          <video controls loop muted preload="metadata" playsinline>
+            <source src="assets/videos/demo-agriculture.mp4" type="video/mp4" />
+          </video>
+          <div class="demo-card-body">
+            <div class="demo-card-meta">
+              <span class="demo-pill emerald" data-i18n="demo2_pill">Agricultural Scene</span>
+              <span class="demo-duration">00:27</span>
+            </div>
+            <h3 data-i18n="demo2_title">Progressive Coverage Accumulation over Satellite Basemap</h3>
+            <p data-i18n="demo2_desc">Watch newly acquired orthomosaic tiles expand live over the surrounding satellite basemap, maintaining geometric alignment across homogeneous farmland.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== METHODOLOGY ==================== -->
+  <section id="method" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="sec_method_tag">Methodology</span>
+        <h2 class="section-title" data-i18n="sec_method_title">Four-Stage GNSS-Coupled Online SfM Pipeline</h2>
+        <p class="section-desc" data-i18n="sec_method_desc">
+          Rather than applying GNSS only as a post-hoc similarity transform, RGMAP coordinates visual observations and geographic priors across initialization, pose refinement, recovery, and two-tier optimization.
+        </p>
+      </div>
+
+      <!-- Framework Overview Figure -->
+      <div class="figure-card">
+        <div class="figure-img-wrap">
+          <img src="assets/images/framework.png" alt="RGMAP Framework Architecture" loading="lazy" />
+          <span class="zoom-hint" data-i18n="zoom_hint">Click to enlarge</span>
+        </div>
+        <p class="figure-caption" data-i18n="fig_framework_cap">
+          Overview of the RGMAP framework. Incoming UAV images and asynchronous GNSS measurements flow through spatially guided matching, baseline-constrained seed initialization (M1), hybrid epipolar pose refinement (M2), single-map geographic relocalization (M3), and two-tier GNSS-constrained bundle adjustment (M4), while read-only map snapshots drive asynchronous planar orthorectification and multiband mosaicking.
+        </p>
+      </div>
+
+      <!-- Interactive Module Explorer -->
+      <div data-tab-group="method">
+        <div class="tabs-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="m1" data-i18n="tab_m1">M1 · Seed Init</button>
+          <button type="button" class="tab-btn" data-tab="m2" data-i18n="tab_m2">M2 · Epipolar Refinement</button>
+          <button type="button" class="tab-btn" data-tab="m3" data-i18n="tab_m3">M3 · Geo Recovery</button>
+          <button type="button" class="tab-btn" data-tab="m4" data-i18n="tab_m4">M4 · GNSS-Constrained BA</button>
+          <button type="button" class="tab-btn" data-tab="ortho" data-i18n="tab_ortho">Async Orthomosaic</button>
+        </div>
+
+        <!-- M1 -->
+        <div class="tab-panel active" data-panel="m1">
+          <div class="method-detail-grid single-col">
+            <div class="method-detail-text">
+              <h3 data-i18n="m1_title">M1: Spatially Guided Matching &amp; GNSS Metric Seed Initialization</h3>
+              <p data-i18n="m1_p">Incoming images are downscaled to working resolution L_max = 1920 with 3,000 grid-balanced ORB features. Candidate matching is restricted to the K_m spatially nearest predecessors in local ENU coordinates, eliminating O(N²) retrieval overhead. For initialization, RGMAP selects the candidate pair whose 3D GNSS antenna baseline B_pq is closest to an ideal target baseline B★ (above degeneracy bound B_min), verifies two-view parallax, and scales the essential-matrix translation directly by B_ab.</p>
+              <div class="formula-box">
+                (a, b) = argmin_{B_pq ≥ B_min} | ‖g_q − g_p‖₂ − B★ | &nbsp;&nbsp;⇒&nbsp;&nbsp; t_b = (B_ab / ‖t̃_ba‖₂) · t̃_ba
+              </div>
+              <ul class="bullet-list">
+                <li data-i18n="m1_li1">Eliminates short-baseline degeneracy common in correspondence-count ranking.</li>
+                <li data-i18n="m1_li2">Falls back gracefully to temporal neighbors and visual-only initialization during GNSS dropouts.</li>
+                <li data-i18n="m1_li3">Establishes a well-conditioned metric initial landmark structure prior to incremental growth.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- M2 -->
+        <div class="tab-panel" data-panel="m2">
+          <div class="method-detail-grid">
+            <div class="method-detail-text">
+              <h3 data-i18n="m2_title">M2: Hybrid Pose Refinement with Untriangulated Epipolar Constraints</h3>
+              <p data-i18n="m2_p">In low-overlap aerial strips, the advancing frontier of a new frame shares verified 2D–2D matches with registered neighbors that lack 3D landmarks prior to triangulation. Starting from an accepted P3P/EPnP pose, RGMAP jointly minimizes Cauchy-robustified 2D–3D landmark reprojection residuals and focal-scaled signed Sampson epipolar residuals from untriangulated 2D–2D correspondences.</p>
+              <div class="formula-box">
+                min_{R_i, t_i} ½ Σ ρ_C(‖r^p_{ij}‖₂², a_p) + ½ Σ Σ ρ_C((r^e_{ikm})², a_e)
+              </div>
+              <ul class="bullet-list">
+                <li data-i18n="m2_li1">2D–3D landmark residuals anchor metric translation magnitude to the existing map.</li>
+                <li data-i18n="m2_li2">Scale-invariant Sampson epipolar residuals constrain rotation and translation direction across the newly overlapping frontier.</li>
+                <li data-i18n="m2_li3">Improves ATE on 4/6 ablation sequences (average -4.5% error) and reduces runtime by 7.9% across scenes.</li>
+              </ul>
+            </div>
+            <div class="figure-card" style="margin-bottom:0;">
+              <div class="figure-img-wrap">
+                <img src="assets/images/fig_m2_epipolar.png" alt="M2 Epipolar Pose Refinement" loading="lazy" />
+                <span class="zoom-hint" data-i18n="zoom_hint">Click to enlarge</span>
+              </div>
+              <p class="figure-caption" data-i18n="fig_m2_cap">Epipolar pose refinement with untriangulated observations (M2). Pair-only 2D–2D matches with unknown depth contribute signed Sampson distance residuals alongside mapped 2D–3D reprojection residuals.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- M3 -->
+        <div class="tab-panel" data-panel="m3">
+          <div class="method-detail-grid single-col">
+            <div class="method-detail-text">
+              <h3 data-i18n="m3_title">M3: Geographically Constrained Pose Recovery in a Single-Map Architecture</h3>
+              <p data-i18n="m3_p">When standard PnP fails due to repetitive agricultural textures, abrupt 180° strip turns, or multi-sortie jumps, conventional incremental SfM discards frames or spawns disconnected sub-maps. RGMAP queries up to K_r registered cameras within a GNSS search radius d_max, extracts a filtered and landmark-deduplicated 2D–3D correspondence set, and re-runs LO-RANSAC P3P/EPnP directly within the unified single map.</p>
+              <div class="formula-box">
+                T_i^r = Unique_{id(X_j)} { (u_{iℓ}, X_j) | (i,ℓ) ↔ (k,m) ∈ E_m, k ∈ N_i^r, ‖g_k − g_i‖₂ ≤ d_max }
+              </div>
+              <ul class="bullet-list">
+                <li data-i18n="m3_li1">Prunes perceptual-aliasing outliers from distant flight strips without re-matching features.</li>
+                <li data-i18n="m3_li2">Enforces a single-map invariant (0/6 split sequences in ablation vs. 3/6 without M3).</li>
+                <li data-i18n="m3_li3">Avoids costly sub-map creation and merging (e.g., 477 s vs. 750 s on MSRS/Factory; 340 s vs. 539 s on STSS).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- M4 -->
+        <div class="tab-panel" data-panel="m4">
+          <div class="method-detail-grid">
+            <div class="method-detail-text">
+              <h3 data-i18n="m4_title">M4: Two-Tier GNSS-Constrained Bundle Adjustment</h3>
+              <p data-i18n="m4_p">Prior to each BA solve, RGMAP robustly re-estimates the visual-to-ENU Sim(3) alignment via weighted Umeyama SVD with scale-consistency consensus and collinearity-aware gimbal attitude regularization. Lever-arm compensated GNSS position factors are then jointly optimized with visual reprojection residuals in both a frame-rate sliding-window local BA and an event-triggered periodic whole-map BA.</p>
+              <div class="formula-box">
+                r_i^g = Σ_i^{-1/2} [ Q(s·C_i + R_iᵀ·ℓ_c) + b − g_i ]
+              </div>
+              <ul class="bullet-list">
+                <li data-i18n="m4_li1">Preserves Schur-complement sparsity with only a 6×6 block-diagonal addition per GNSS camera.</li>
+                <li data-i18n="m4_li2">Periodic whole-map BA uses adaptive Huber loss and monotonic RMSE rollback to eliminate long-strip doming drift.</li>
+                <li data-i18n="m4_li3">Removing M4 causes mean ATE to surge by +320.3% across multi-sortie and long-corridor flights.</li>
+              </ul>
+            </div>
+            <div class="figure-card" style="margin-bottom:0;">
+              <div class="figure-img-wrap">
+                <img src="assets/images/fig_m4_gnss_ba.png" alt="M4 Local and Periodic GNSS-Constrained BA" loading="lazy" />
+                <span class="zoom-hint" data-i18n="zoom_hint">Click to enlarge</span>
+              </div>
+              <p class="figure-caption" data-i18n="fig_m4_cap">Two-tier GNSS-constrained bundle adjustment (M4). (a) Local sliding window jointly optimizes variable poses and landmarks under visual reprojection and GNSS priors. (b) Per-frame execution sequence with conditional periodic whole-map BA.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Async Orthomosaic -->
+        <div class="tab-panel" data-panel="ortho">
+          <div class="method-detail-grid single-col">
+            <div class="method-detail-text">
+              <h3 data-i18n="ortho_title">Asynchronous Snapshot-Isolated Planar Orthomosaicking</h3>
+              <p data-i18n="ortho_p">To prevent rasterization from stalling camera tracking, orthorectification and multiband blending execute asynchronously on a background thread consuming immutable map snapshots. Camera poses are mapped into a persistent anchor frame and projected onto the median-elevation horizontal plane in local ENU coordinates.</p>
+              <div class="formula-box">
+                u_i^u = π_i^u( R_i Qᵀ (X_g^e − C_i^e) ), &nbsp;&nbsp; q_i(X_g^e) = α_i(u_i^u) · (Z_{c,i} − Z_g)² / ‖C_i^e − X_g^e‖₂²
+              </div>
+              <ul class="bullet-list">
+                <li data-i18n="ortho_li1">Viewing-elevation weights q_i = α_i · sin²(ϑ_i) automatically prioritize near-nadir observations to suppress building lean and ghosting.</li>
+                <li data-i18n="ortho_li2">Localized Laplacian pyramid multiband blending operates strictly inside a halo-padded overlap bounding box for seam-free compositing at native resolution.</li>
+                <li data-i18n="ortho_li3">Exports georeferenced WGS84/UTM GeoTIFF and PNG products with world files on the fly.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EXPERIMENTAL RESULTS ==================== -->
+  <section id="results" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="sec_results_tag">Experiments &amp; Analysis</span>
+        <h2 class="section-title" data-i18n="sec_results_title">Comprehensive Benchmark Across 28 UAV Sequences</h2>
+        <p class="section-desc" data-i18n="sec_results_desc">
+          Evaluated on 7 real-world datasets (CAS, ClusterFusion, MSRS, Tongji-STSS, TerrainFusion, WHU, NPU; 14,372 images; 193.0 km) on a single laptop (Core i5-13500HX, 16 GB RAM, CPU-only for RGMAP).
+        </p>
+      </div>
+
+      <div data-tab-group="results">
+        <div class="tabs-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="overview" data-i18n="res_tab_overview">Accuracy vs. Speed</button>
+          <button type="button" class="tab-btn" data-tab="heatmaps" data-i18n="res_tab_heatmaps">Completeness &amp; Runtime</button>
+          <button type="button" class="tab-btn" data-tab="ate" data-i18n="res_tab_ate">Trajectory Accuracy</button>
+          <button type="button" class="tab-btn" data-tab="gcp" data-i18n="res_tab_gcp">RTK Checkpoints (STSS)</button>
+          <button type="button" class="tab-btn" data-tab="ablation" data-i18n="res_tab_ablation">Ablation Study</button>
+        </div>
+
+        <!-- Tab 1: Accuracy vs Speed -->
+        <div class="tab-panel active" data-panel="overview">
+          <div class="summary-callout">
+            <div class="figure-card" style="margin-bottom:0;">
+              <div class="figure-img-wrap">
+                <img src="assets/images/fig4_accuracy_vs_time.png" alt="Accuracy vs Processing Time Pareto Plot" loading="lazy" />
+                <span class="zoom-hint" data-i18n="zoom_hint">Click to enlarge</span>
+              </div>
+              <p class="figure-caption" data-i18n="fig4_cap">
+                Synthesis of global trajectory accuracy (ATE_RMSE) versus per-frame processing latency (T_pf) on log–log axes across all 28 sequences. RGMAP occupies the favorable lower-left Pareto region with mean T_pf = 1.294 s/image and mean ATE = 3.056 m (median 2.366 m).
+              </p>
+            </div>
+
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="tbl_summary_method">Method</th>
+                    <th data-i18n="tbl_summary_mode">Mode</th>
+                    <th data-i18n="tbl_summary_valid">Valid Seqs</th>
+                    <th data-i18n="tbl_summary_comp">Mean Comp.</th>
+                    <th data-i18n="tbl_summary_tpf">Mean T_pf (s)</th>
+                    <th data-i18n="tbl_summary_ate">Mean ATE (m)</th>
+                    <th data-i18n="tbl_summary_ortho">Online Ortho</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Agisoft Metashape</td>
+                    <td data-i18n="mode_offline">Offline</td>
+                    <td>28 / 28</td>
+                    <td>100.00%</td>
+                    <td>4.139</td>
+                    <td>3.909</td>
+                    <td data-i18n="offline_only">Offline</td>
+                  </tr>
+                  <tr>
+                    <td>OpenDroneMap (ODM)</td>
+                    <td data-i18n="mode_offline">Offline</td>
+                    <td>26 / 28</td>
+                    <td>92.86%</td>
+                    <td>3.127</td>
+                    <td>1.903</td>
+                    <td data-i18n="offline_only">Offline</td>
+                  </tr>
+                  <tr>
+                    <td>ORB-SLAM3</td>
+                    <td data-i18n="mode_online">Online</td>
+                    <td>12 / 28</td>
+                    <td>32.35%</td>
+                    <td>0.423*</td>
+                    <td>31.963*</td>
+                    <td data-i18n="no_text">No</td>
+                  </tr>
+                  <tr>
+                    <td>SfM on-the-fly</td>
+                    <td data-i18n="mode_online">Online</td>
+                    <td>26 / 28</td>
+                    <td>78.50%</td>
+                    <td>3.981</td>
+                    <td>18.423</td>
+                    <td data-i18n="no_text">No</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td>RGMAP (Ours)</td>
+                    <td data-i18n="mode_online">Online</td>
+                    <td>28 / 28</td>
+                    <td><span class="badge-good">99.88%</span></td>
+                    <td><span class="badge-good">1.294</span></td>
+                    <td><span class="badge-good">3.056</span></td>
+                    <td><span class="badge-good" data-i18n="yes_text">Yes</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Completeness & Runtime Heatmaps -->
+        <div class="tab-panel" data-panel="heatmaps">
+          <div class="figure-card">
+            <div class="figure-img-wrap">
+              <img src="assets/images/fig5_completeness_heatmap.png" alt="Trajectory Completeness Heatmap" loading="lazy" />
+              <span class="zoom-hint" data-i18n="zoom_hint">Click to enlarge</span>
+            </div>
+            <p class="figure-caption" data-i18n="fig5_cap">
+              Per-sequence trajectory completeness (%) across all 28 sequences. Hatched gray cells denote complete failure (0%), and orange borders mark 100% registration. RGMAP reaches 100% on 27/28 sequences (mean 99.88%).
+            </p>
+          </div>
+          <div class="figure-card" style="margin-bottom:0;">
+            <div class="figure-img-wrap">
+              <img src="assets/images/fig8_time_heatmap.png" alt="Per-Image Runtime Heatmap" loading="lazy" />
+              <span class="zoom-hint" data-i18n="zoom_hint">Click to enlarge</span>
+            </div>
+            <p class="figure-caption" data-i18n="fig8_cap">
+              Per-image processing time T_pf (s/frame) across all 28 sequences. RGMAP runs faster than the physical UAV capture interval in 25 of 28 missions (mean 1.294 s/image, 1.022 FPS effective throughput).
+            </p>
+          </div>
+        </div>
+
+        <!-- Tab 3: Trajectory Accuracy -->
+        <div class="tab-panel" data-panel="ate">
+          <div class="figure-card">
+            <div class="figure-img-wrap">
+              <img src="assets/images/fig6_ate_heatmap.png" alt="ATE RMSE Heatmap" loading="lazy" />
+              <span class="zoom-hint" data-i18n="zoom_hint">Click to enlarge</span>
+            </div>
+            <p class="figure-caption" data-i18n="fig6a_cap">
+              Sequence-level Sim(3)-aligned ATE_RMSE heatmap (meters). Orange borders mark the lowest error per sequence.
+            </p>
+          </div>
+          <div class="figure-card">
+            <div class="figure-img-wrap">
+              <img src="assets/images/fig6_ate_dots.png" alt="ATE Dot Plot Distribution" loading="lazy" />
+              <span class="zoom-hint" data-i18n="zoom_hint">Click to enlarge</span>
+            </div>
+            <p class="figure-caption" data-i18n="fig6b_cap">
+              Logarithmic dot-plot of cross-method positional error spread within each dataset group.
+            </p>
+          </div>
+          <div class="figure-card" style="margin-bottom:0;">
+            <div class="figure-img-wrap">
+              <img src="assets/images/fig11_trajectory_errors.jpg" alt="Detailed Trajectory Error Examples" loading="lazy" />
+              <span class="zoom-hint" data-i18n="zoom_hint">Click to enlarge</span>
+            </div>
+            <p class="figure-caption" data-i18n="fig11_cap">
+              Detailed trajectory error profiles on NPU/phantom3-ieu-kfs, ClusterFusion/guanshanpark, MSRS/building, and STSS/STSS: frame-wise position error, ECDF (gray band = 2 m consumer GNSS noise floor), and 2D spatial error maps.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tab 4: RTK Checkpoints -->
+        <div class="tab-panel" data-panel="gcp">
+          <div class="figure-card">
+            <div class="figure-img-wrap">
+              <img src="assets/images/fig13_gcp_error.jpg" alt="STSS RTK Ground Checkpoint Validation" loading="lazy" />
+              <span class="zoom-hint" data-i18n="zoom_hint">Click to enlarge</span>
+            </div>
+            <p class="figure-caption" data-i18n="fig13_cap">
+              Spatial distribution and zoomed inspection of 9 RTK-surveyed ground checkpoints (cb01–cb09) on the STSS orthomosaic. Red dots show RTK ground truth; RGMAP achieves 0.576 m planar error standard deviation across the 6.67 km mission.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th rowspan="2">Checkpoint</th>
+                  <th colspan="3" style="text-align:center;">Metashape (Offline)</th>
+                  <th colspan="3" style="text-align:center;">ODM (Offline)</th>
+                  <th colspan="3" style="text-align:center;">RGMAP (Online)</th>
+                </tr>
+                <tr>
+                  <th>ΔX (m)</th><th>ΔY (m)</th><th>ΔP (m)</th>
+                  <th>ΔX (m)</th><th>ΔY (m)</th><th>ΔP (m)</th>
+                  <th>ΔX (m)</th><th>ΔY (m)</th><th>ΔP (m)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>cb01</td><td>-1.201</td><td>0.781</td><td>1.433</td><td>-0.062</td><td>0.260</td><td>0.267</td><td>0.422</td><td>2.214</td><td>2.254</td></tr>
+                <tr><td>cb02</td><td>-1.330</td><td>-0.313</td><td>1.367</td><td>-0.108</td><td>-0.389</td><td>0.403</td><td>0.947</td><td>1.713</td><td>1.957</td></tr>
+                <tr><td>cb03</td><td>-0.543</td><td>-0.513</td><td>0.747</td><td>-0.596</td><td>-0.927</td><td>1.102</td><td>1.925</td><td>2.733</td><td>3.343</td></tr>
+                <tr><td>cb04</td><td>-0.005</td><td>-0.548</td><td>0.548</td><td>0.644</td><td>0.602</td><td>0.882</td><td>0.798</td><td>2.760</td><td>2.873</td></tr>
+                <tr><td>cb05</td><td>0.345</td><td>-0.964</td><td>1.023</td><td>0.387</td><td>0.603</td><td>0.717</td><td>1.178</td><td>1.874</td><td>2.213</td></tr>
+                <tr><td>cb06</td><td>1.064</td><td>-1.329</td><td>1.702</td><td>-0.033</td><td>1.148</td><td>1.148</td><td>1.034</td><td>2.101</td><td>2.342</td></tr>
+                <tr><td>cb07</td><td>0.929</td><td>-0.566</td><td>1.088</td><td>-0.036</td><td>0.487</td><td>0.488</td><td>1.897</td><td>2.814</td><td>3.394</td></tr>
+                <tr><td>cb08</td><td>0.967</td><td>0.260</td><td>1.001</td><td>-0.155</td><td>-0.024</td><td>0.157</td><td>0.782</td><td>1.592</td><td>1.774</td></tr>
+                <tr><td>cb09</td><td>0.261</td><td>0.337</td><td>0.426</td><td>0.385</td><td>0.059</td><td>0.390</td><td>0.795</td><td>2.243</td><td>2.379</td></tr>
+                <tr class="row-highlight">
+                  <td>Mean</td><td>0.054</td><td>-0.317</td><td>1.037</td><td>0.047</td><td>0.202</td><td>0.617</td><td>1.087</td><td>2.227</td><td>2.503</td>
+                </tr>
+                <tr class="row-highlight">
+                  <td>RMSE</td><td>0.858</td><td>0.704</td><td>1.110</td><td>0.351</td><td>0.611</td><td>0.705</td><td>1.189</td><td>2.269</td><td>2.561</td>
+                </tr>
+                <tr class="row-highlight">
+                  <td>Std (ΔP)</td><td colspan="3" style="text-align:center;">0.420 m</td><td colspan="3" style="text-align:center;">0.362 m</td><td colspan="3" style="text-align:center;"><span class="badge-good">0.576 m</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="figure-caption" data-i18n="gcp_note">
+            Decomposing RGMAP's 2.561 m planar RMSE reveals a uniform systematic datum bias (ΔX = +1.087 m, ΔY = +2.227 m, 96.8% of total RMSE) from uncalibrated GNSS lever-arm/timing offsets, while internal geometric consistency reaches 0.576 m Std — closely approaching offline Metashape (0.420 m) and ODM (0.362 m).
+          </p>
+        </div>
+
+        <!-- Tab 5: Ablation Study -->
+        <div class="tab-panel" data-panel="ablation">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th rowspan="2" data-i18n="abl_col_cfg">Configuration</th>
+                  <th colspan="2" style="text-align:center;">CAS/crop</th>
+                  <th colspan="2" style="text-align:center;">CAS/ground</th>
+                  <th colspan="2" style="text-align:center;">MSRS/Factory</th>
+                  <th colspan="2" style="text-align:center;">MSRS/town</th>
+                  <th colspan="2" style="text-align:center;">NPU/factory</th>
+                  <th colspan="2" style="text-align:center;">STSS/STSS</th>
+                  <th rowspan="2" data-i18n="abl_col_split">Split Seqs</th>
+                  <th rowspan="2" data-i18n="abl_col_delta">Mean ΔATE</th>
+                </tr>
+                <tr>
+                  <th>ATE</th><th>t (s)</th>
+                  <th>ATE</th><th>t (s)</th>
+                  <th>ATE</th><th>t (s)</th>
+                  <th>ATE</th><th>t (s)</th>
+                  <th>ATE</th><th>t (s)</th>
+                  <th>ATE</th><th>t (s)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-highlight">
+                  <td data-i18n="abl_full">Full RGMAP</td>
+                  <td>5.213</td><td>617</td>
+                  <td>1.629</td><td>135</td>
+                  <td>1.602</td><td>477</td>
+                  <td>3.952</td><td>1857</td>
+                  <td>1.037</td><td>126</td>
+                  <td>0.331</td><td>340</td>
+                  <td><span class="badge-good">0 / 6</span></td>
+                  <td>0.0%</td>
+                </tr>
+                <tr>
+                  <td data-i18n="abl_wo1">w/o M1 (GNSS Seed Init)</td>
+                  <td>5.209</td><td>652</td>
+                  <td>1.624</td><td>126</td>
+                  <td>1.566</td><td>487</td>
+                  <td>3.797</td><td>2038</td>
+                  <td>1.013</td><td>136</td>
+                  <td>0.335</td><td>479</td>
+                  <td>0 / 6</td>
+                  <td>-1.3%</td>
+                </tr>
+                <tr>
+                  <td data-i18n="abl_wo2">w/o M2 (Epipolar Refinement)</td>
+                  <td>5.286</td><td>662</td>
+                  <td>1.671</td><td>127</td>
+                  <td>1.748</td><td>479</td>
+                  <td>4.564</td><td>1864</td>
+                  <td>1.033</td><td>132</td>
+                  <td>0.328</td><td>477</td>
+                  <td>0 / 6</td>
+                  <td><span class="badge-warn">+4.5%</span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="abl_wo3">w/o M3 (Geo Recovery)</td>
+                  <td>5.216</td><td>531</td>
+                  <td>1.626</td><td>161</td>
+                  <td>1.599‡</td><td>750</td>
+                  <td>3.827§</td><td>1692</td>
+                  <td>1.004</td><td>122</td>
+                  <td>0.326§</td><td>539</td>
+                  <td><span class="badge-warn">3 / 6</span></td>
+                  <td>-1.4%</td>
+                </tr>
+                <tr>
+                  <td data-i18n="abl_wo4">w/o M4 (GNSS-Constrained BA)</td>
+                  <td>5.305</td><td>436</td>
+                  <td>1.776</td><td>217</td>
+                  <td>3.012</td><td>379</td>
+                  <td>29.570</td><td>878</td>
+                  <td>9.137</td><td>164</td>
+                  <td>1.635</td><td>490</td>
+                  <td>0 / 6</td>
+                  <td><span class="badge-warn">+320.3%</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="figure-caption" data-i18n="ablation_caption">
+            Controlled leave-one-out ablation across 6 representative sequences. Disabling GNSS-BA (w/o 4) causes mean ATE to surge by +320.3%, disabling epipolar refinement (w/o 2) increases mean ATE by +4.5% and runtime by +7.9%, and disabling geographic recovery (w/o 3) splits 3/6 sequences into disconnected sub-maps.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ORTHOMOSAIC GALLERY & DETAILS ==================== -->
+  <section id="gallery" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="sec_gallery_tag">Mapping Quality</span>
+        <h2 class="section-title" data-i18n="sec_gallery_title">28-Sequence Orthomosaic Gallery &amp; Fine-Grained Comparison</h2>
+        <p class="section-desc" data-i18n="sec_gallery_desc">
+          Seam-free georeferenced orthomosaics generated online across compact farmland, &gt;15 km² multi-sortie towns, desert ridges, and high-rise urban blocks.
+        </p>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-img-wrap">
+          <img src="assets/images/fig9_mapshow.jpg" alt="28-Sequence Orthomosaic Gallery" loading="lazy" />
+          <span class="zoom-hint" data-i18n="zoom_hint">Click to enlarge</span>
+        </div>
+        <p class="figure-caption" data-i18n="fig9_cap">
+          Gallery of georeferenced digital orthomosaics generated incrementally by RGMAP across all 28 benchmark sequences from 7 UAV datasets.
+        </p>
+      </div>
+
+      <div class="figure-card" style="margin-bottom:0;">
+        <div class="figure-img-wrap">
+          <img src="assets/images/fig10_detail_comparison.jpg" alt="Fine-Grained Qualitative Structural Comparison" loading="lazy" />
+          <span class="zoom-hint" data-i18n="zoom_hint">Click to enlarge</span>
+        </div>
+        <p class="figure-caption" data-i18n="fig10_cap">
+          Qualitative comparison of fine-grained structural details (top to bottom: Metashape, ODM, RGMAP): (a) lattice transmission tower in TerrainFusion/mavic-factory, (b) perimeter traditional high-rise complex in MSRS/temple, (c) full-corridor industrial mosaic in NPU/phantom3-factory-kfs, and (d) campus rooftop infrastructure and vehicles in STSS/STSS.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== OPEN-SOURCE SOFTWARE ==================== -->
+  <section id="software" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="sec_sw_tag">Open-Source Release</span>
+        <h2 class="section-title" data-i18n="sec_sw_title">Lightweight CPU-Only Windows Application &amp; CLI</h2>
+        <p class="section-desc" data-i18n="sec_sw_desc">
+          Designed for out-of-the-box field surveying and emergency response — no GPU, Python, Qt, or Linux container required.
+        </p>
+      </div>
+
+      <div class="software-grid">
+        <div class="software-card">
+          <h3 data-i18n="sw_card1_title">Standalone Desktop &amp; Batch Pipeline</h3>
+          <p data-i18n="sw_card1_p">
+            RGMAP ships as a self-contained Windows 10/11 64-bit installer (RGMAP-Setup.exe) bundling all runtime libraries, GDAL/PROJ georeferencing data, and optional XFeat/LighterGlue models, alongside a headless CLI (RGMAP-cli.exe) for scripted batch reconstruction.
+          </p>
+          <div class="feature-chips">
+            <span class="chip" data-i18n="chip1">CPU-Only Real-Time</span>
+            <span class="chip" data-i18n="chip2">Windows 10/11 x64 Installer</span>
+            <span class="chip" data-i18n="chip3">Headless CLI &amp; Batch Scripts</span>
+            <span class="chip" data-i18n="chip4">WGS84 / UTM GeoTIFF Export</span>
+            <span class="chip" data-i18n="chip5">Live Satellite Basemap Overlay</span>
+            <span class="chip" data-i18n="chip6">Optional XFeat + LighterGlue</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a class="btn btn-primary" href="https://github.com/dubing-bit/RGMAP" target="_blank" rel="noopener" data-i18n="sw_doc_repo">GitHub Repository</a>
+            <a class="btn" href="https://github.com/dubing-bit/RGMAP/releases" target="_blank" rel="noopener" data-i18n="btn_releases">Windows App</a>
+          </div>
+        </div>
+
+        <div class="software-card">
+          <h3 data-i18n="sw_card2_title">Quick Build &amp; Packaging (Windows)</h3>
+          <pre class="code-block"><code><span class="comment"># Clone repository</span>
+git clone https://github.com/dubing-bit/RGMAP.git
+cd RGMAP
+
+<span class="comment"># Configure &amp; build Release (MSVC + vcpkg)</span>
+cmake --preset windows-msvc-release
+cmake --build --preset windows-release --parallel 2
+
+<span class="comment"># Build standalone Windows installer (Inno Setup 6)</span>
+powershell -ExecutionPolicy Bypass -File packaging/build-windows-installer.ps1</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BIBTEX & FUNDING ==================== -->
+  <section id="bibtex" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="sec_bib_tag">Citation</span>
+        <h2 class="section-title" data-i18n="sec_bib_title">BibTeX &amp; Acknowledgements</h2>
+      </div>
+
+      <div class="bibtex-wrap">
+        <button type="button" id="copy-bibtex" class="copy-btn">
+          <span data-i18n="copy_btn">Copy BibTeX</span>
+        </button>
+        <pre class="code-block"><code id="bibtex-code">@article{du2026rgmap,
+  title   = {RGMAP: GNSS-guided robust online structure from motion for UAV orthophoto mapping},
+  author  = {Du, Bing and Liao, Xiaohan and Ye, Huping and Yue, Huanyin and Duan, Yansong and Li, Zhengqiang and Liu, Jianli and Zhang, Yuyu},
+  year    = {2026},
+  url     = {https://github.com/dubing-bit/RGMAP}
+}</code></pre>
+      </div>
+
+      <div class="funding-box" data-i18n-html="funding_html">
+        <strong>Funding Acknowledgements:</strong> This work was supported by the Strategic Priority Research Program of Chinese Academy of Sciences (No. XDB0740100), the Key Research and Development Program of Guangxi (GuikeAB25069501), and the National Key Research and Development Program of China (2023YFB3905700).
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://github.com/dubing-bit/RGMAP" target="_blank" rel="noopener">GitHub Repository</a>
+        <a href="#video" data-i18n="nav_video">Video</a>
+        <a href="#demos" data-i18n="nav_demos">Demos</a>
+        <a href="#method" data-i18n="nav_method">Method</a>
+        <a href="#results" data-i18n="nav_results">Results</a>
+        <a href="#bibtex" data-i18n="nav_bibtex">BibTeX</a>
+      </div>
+      <p style="margin:0;" data-i18n="footer_note">
+        RGMAP Project Page · Henan University · LREIS / IGSNRR, CAS · Key Lab of Low Altitude Geographic Information &amp; Air Route, CAAC.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== IMAGE LIGHTBOX MODAL ==================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged Figure Viewer">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close">&times;</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="Enlarged figure" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
